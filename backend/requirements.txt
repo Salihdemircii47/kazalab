@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+google-genai>=2.30.1
+paddlepaddle==2.6.2
+paddleocr==2.8.1
+pillow
+shapely
+imageio-ffmpeg

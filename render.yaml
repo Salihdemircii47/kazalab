@@ -1,0 +1,25 @@
+# Render Blueprint: Docker ile arka uç. Ücretsiz plan 512 MB RAM / 0.1 CPU verir.
+# OCR_GEC_YUKLE=1: PaddleOCR ilk kullanımda yüklenir, böylece uygulama az bellekle açılır.
+# Fotoğraftan okuma ücretsiz planda bellek yetmezse çökebilir; elle giriş modu çalışır.
+services:
+  - type: web
+    name: kazalab-grup6
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OCR_GEC_YUKLE
+        value: "1"
+      - key: GUNLUK_ANALIZ_LIMITI
+        value: "30"
+      - key: IS_SAKLAMA_SAATI
+        value: "2"
+      - key: MAKS_ESZAMANLI_RENDER
+        value: "1"

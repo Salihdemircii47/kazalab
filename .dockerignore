@@ -1,0 +1,17 @@
+.git
+.vscode
+.venv
+.venv-1
+**/venv
+**/venv312
+**/__pycache__
+**/*.pyc
+**/node_modules
+frontend/dist
+backend/jobs
+backend/.env
+.env
+**/.env
+*.md
+*.bat
+cloudflared.exe

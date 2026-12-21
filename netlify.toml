@@ -1,0 +1,16 @@
+# Netlify: yalnızca React ön yüzünü sunar. Arka uç (FastAPI) Render'dadır.
+# VITE_API_BASE değişkeni Netlify panelinde (Site configuration > Environment variables)
+# arka uç adresi olarak ayarlanır, örn. https://kazalab.onrender.com
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Tek sayfalık uygulama: bilinmeyen yolları ana sayfaya yönlendir.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

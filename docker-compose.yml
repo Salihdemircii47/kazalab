@@ -1,0 +1,21 @@
+services:
+  kazalab:
+    build: .
+    image: kazalab:latest
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      PORT: "${PORT:-8000}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:?GEMINI_API_KEY .env dosyasında tanımlı olmalı}"
+      # Parola zorunlu: siteye girenlerin Gemini anahtarınızı kullanmasını engeller.
+      ERISIM_KULLANICI: "${ERISIM_KULLANICI:-kazalab}"
+      ERISIM_PAROLASI: "${ERISIM_PAROLASI:?ERISIM_PAROLASI .env dosyasında tanımlı olmalı}"
+      GUNLUK_ANALIZ_LIMITI: "${GUNLUK_ANALIZ_LIMITI:-100}"
+      IS_SAKLAMA_SAATI: "${IS_SAKLAMA_SAATI:-24}"
+      MAKS_ESZAMANLI_RENDER: "${MAKS_ESZAMANLI_RENDER:-1}"
+    volumes:
+      # İş klasörleri konteyner yeniden başlasa da kalsın (isteğe bağlı; 24 saat sonra silinir)
+      - kazalab_jobs:/app/jobs
+volumes:
+  kazalab_jobs:
